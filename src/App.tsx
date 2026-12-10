@@ -1,5 +1,6 @@
 // 작성자: 최준혁
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import { FaEnvelope, FaGithub, FaInstagram, FaPhone } from "react-icons/fa6";
 import { experiences, profile, skills, workingStyles } from "./content";
@@ -148,13 +149,17 @@ function WorkingStyle() {
 }
 
 function Experience() {
+  const itemInterval = 95;
+
   return (
     <section className="section" id="experience" aria-labelledby="experience-title">
       <div className="container">
         <SectionHeading id="experience-title" title="Experience" />
-        <ol className="timeline" aria-label="경험 연대표">
-          {experiences.map(({ period, title, description, icon: Icon }) => (
-            <li className="timeline-item" key={title}>
+        <ol className="timeline" aria-label="경험 연대표"
+          style={{ "--timeline-duration": `${experiences.length * itemInterval + 270}ms` } as CSSProperties}>
+          {experiences.map(({ period, title, description, icon: Icon }, index) => (
+            <li className="timeline-item" key={title}
+              style={{ "--timeline-delay": `${index * itemInterval}ms` } as CSSProperties}>
               <span className="timeline-period">{period}</span>
               <span className="timeline-marker" aria-hidden="true" />
               <div className="timeline-content">
@@ -224,6 +229,9 @@ export function App() {
 
   return (
     <>
+      <div className="ambient-background" aria-hidden="true">
+        <div className="ambient-grid" />
+      </div>
       <a className="skip-link" href="#top" lang="en" onClick={finishIntro}>Skip to content</a>
       {showIntro ? <TerminalIntro onFinish={finishIntro} /> : <SectionNav />}
       <main id="main-content" ref={main} tabIndex={-1} inert={showIntro}>
