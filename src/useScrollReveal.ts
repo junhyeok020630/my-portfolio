@@ -8,7 +8,7 @@ const selectors = [
   ".section-heading",
   ".development-copy",
   ".value-item",
-  ".timeline-item",
+  ".timeline",
   ".skill-group",
   ".project-category",
   ".project-card",
